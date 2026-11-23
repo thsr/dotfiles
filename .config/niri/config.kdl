@@ -1,3 +1,5 @@
+spawn-at-startup "ffplay" "-nodisp" "-autoexit" "-loglevel" "error" "/home/user1/dotfiles/startup.mp3"
+
 spawn-at-startup "noctalia"
 
 spawn-at-startup "xwayland-satellite"
@@ -20,7 +22,7 @@ input {
         // tap
         // accel-profile "flat"
         click-method "clickfinger"
-        accel-speed 0.3
+        accel-speed 0.2
         scroll-factor 0.5
     }
     trackpoint {
@@ -212,8 +214,8 @@ binds {
     Mod+F             repeat=false { maximize-column; }
     Mod+minus         { set-window-width "-10%"; }
     Mod+equal         { set-window-width "+10%"; }
-    Mod+Shift+minus   { set-window-height "-10%"; }
-    Mod+Shift+equal   { set-window-height "+10%"; }
+    Mod+Alt+minus     { set-window-height "-10%"; }
+    Mod+Alt+equal     { set-window-height "+10%"; }
 
     Mod+Prior   { focus-workspace-up; }
     Mod+Next    { focus-workspace-down; }
@@ -258,7 +260,6 @@ binds {
     Mod+XF86MonBrightnessUp        repeat=false { spawn "noctalia" "msg" "keyboard-backlight-up"; }
     Mod+XF86MonBrightnessDown      repeat=false { spawn "noctalia" "msg" "keyboard-backlight-down"; }
     XF86AudioMicMute               repeat=false { spawn "noctalia" "msg" "mic-mute"; }
-
 
     Mod+O             repeat=false { toggle-overview; }
     Mod+Alt+Space     repeat=false { toggle-overview; }

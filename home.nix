@@ -161,6 +161,7 @@
 
   home.file.".pi/agent/APPEND_SYSTEM.md".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.pi/agent/APPEND_SYSTEM.md";
   home.file.".pi/agent/themes/high-contrast-light.json".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.pi/agent/themes/high-contrast-light.json";
+  home.file.".pi/agent/extensions/pi-nolo".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.pi/agent/extensions/pi-nolo";
 
 
   # %%% packages / programs %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
