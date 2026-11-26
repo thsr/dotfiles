@@ -15,7 +15,7 @@ input {
         numlock
     }
     mouse {
-        accel-speed -0.7
+        accel-speed -0.8
         scroll-factor 3.0
     }
     touchpad {
@@ -100,7 +100,7 @@ output "eDP-1" {
     position x=0 y=0
     scale 1.25
     layout {
-        gaps 20
+        gaps 15
     }
 }
 
@@ -221,10 +221,11 @@ binds {
     Mod+Next    { focus-workspace-down; }
     Mod+Up      { focus-window-or-workspace-up; }
     Mod+Down    { focus-window-or-workspace-down; }
-    Mod+Shift+Up      { focus-window-or-workspace-up; }
-    Mod+Shift+Down    { focus-window-or-workspace-down; }
     Mod+Left    cooldown-ms=50 { focus-column-left; }
     Mod+Right   cooldown-ms=50 { focus-column-right; }
+    // For kbs with RMod = Mod+Shift
+    Mod+Shift+Up      { focus-window-or-workspace-up; }
+    Mod+Shift+Down    { focus-window-or-workspace-down; }
     Mod+Shift+Left    cooldown-ms=50 { focus-column-left; }
     Mod+Shift+Right   cooldown-ms=50 { focus-column-right; }
 
@@ -241,30 +242,32 @@ binds {
     // Mod+Shift+4   repeat=false { spawn "dms" "screenshot"; }
     // Mod+Shift+5   repeat=false { spawn "dms" "screenshot" "window"; }
     // Mod+Shift+L       repeat=false { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
-    Mod+Space                      repeat=false hotkey-overlay-title="Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
-    Mod+comma                      repeat=false hotkey-overlay-title="Shell settings" { spawn "noctalia" "msg" "settings-toggle"; }
-    Mod+Shift+3                    repeat=false hotkey-overlay-title="Screenshot fullscreen" { spawn "noctalia" "msg" "screenshot-fullscreen" "pick"; }
-    Mod+Shift+4                    repeat=false hotkey-overlay-title="Screenshot region" { spawn "noctalia" "msg" "screenshot-region"; }
-    Mod+Shift+5                    repeat=false hotkey-overlay-title="Screenshot annotate"{ spawn "noctalia" "msg" "screenshot-annotate"; }
-    Mod+Escape                     repeat=false hotkey-overlay-title="Session panel" { spawn "noctalia" "msg" "panel-toggle" "session"; }
-    Mod+Alt+C                      repeat=false hotkey-overlay-title="Toggle auto-centering" { spawn "sh" "-c" "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/toggle-centering.sh\""; }
-    Mod+P                          repeat=false hotkey-overlay-title="Color picker" { spawn "hyprpicker" "-a" "-u" "300"; }
-    XF86AudioMute                  repeat=false { spawn "noctalia" "msg" "volume-mute"; }
-    XF86AudioLowerVolume           { spawn "noctalia" "msg" "volume-down"; }
-    XF86AudioRaiseVolume           { spawn "noctalia" "msg" "volume-up"; }
-    XF86AudioPlay                  repeat=false allow-when-locked=true { spawn "noctalia" "msg" "media" "toggle"; }
-    XF86AudioNext                  repeat=false allow-when-locked=true { spawn "noctalia" "msg" "media" "next"; }
-    XF86AudioPrev                  repeat=false allow-when-locked=true { spawn "noctalia" "msg" "media" "previous"; }
-    XF86MonBrightnessUp            repeat=false allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
-    XF86MonBrightnessDown          repeat=false allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
-    Mod+XF86MonBrightnessUp        repeat=false { spawn "noctalia" "msg" "keyboard-backlight-up"; }
-    Mod+XF86MonBrightnessDown      repeat=false { spawn "noctalia" "msg" "keyboard-backlight-down"; }
-    XF86AudioMicMute               repeat=false { spawn "noctalia" "msg" "mic-mute"; }
+    Mod+Space                   hotkey-overlay-title="Launcher"              repeat=false                        { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+comma                   hotkey-overlay-title="Shell settings"        repeat=false                        { spawn "noctalia" "msg" "settings-toggle"; }
+    Mod+Shift+3                 hotkey-overlay-title="Screenshot fullscreen" repeat=false                        { spawn "noctalia" "msg" "screenshot-fullscreen" "pick"; }
+    Mod+Shift+4                 hotkey-overlay-title="Screenshot region"     repeat=false                        { spawn "noctalia" "msg" "screenshot-region"; }
+    Mod+Shift+5                 hotkey-overlay-title="Screenshot annotate"   repeat=false                        { spawn "noctalia" "msg" "screenshot-annotate"; }
+    Mod+Escape                  hotkey-overlay-title="Session panel"         repeat=false                        { spawn "noctalia" "msg" "panel-toggle" "session"; }
+    Mod+Alt+C                   hotkey-overlay-title="Toggle auto-centering" repeat=false                        { spawn "sh" "-c" "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/toggle-centering.sh\""; }
+    Mod+P                       hotkey-overlay-title="Color picker"          repeat=false                        { spawn "hyprpicker" "-a" "-u" "300"; }
+    XF86AudioMute               hotkey-overlay-title="Volume mute"           repeat=false                        { spawn "noctalia" "msg" "volume-mute"; }
+    XF86AudioLowerVolume        hotkey-overlay-title="Volume down"                                               { spawn "noctalia" "msg" "volume-down"; }
+    XF86AudioRaiseVolume        hotkey-overlay-title="Volume up"                                                 { spawn "noctalia" "msg" "volume-up"; }
+    XF86AudioPlay               hotkey-overlay-title="Media toggle play"     repeat=false allow-when-locked=true { spawn "noctalia" "msg" "media" "toggle"; }
+    XF86AudioNext               hotkey-overlay-title="Media next"            repeat=false allow-when-locked=true { spawn "noctalia" "msg" "media" "next"; }
+    XF86AudioPrev               hotkey-overlay-title="Media previous"        repeat=false allow-when-locked=true { spawn "noctalia" "msg" "media" "previous"; }
+    XF86MonBrightnessUp         hotkey-overlay-title="Brightness up"         repeat=false allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
+    XF86MonBrightnessDown       hotkey-overlay-title="Brightness down"       repeat=false allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
+    Shift+XF86MonBrightnessUp   hotkey-overlay-title="Brightness set 99%"    repeat=false allow-when-locked=true { spawn "noctalia" "msg" "brightness-set 99"; }
+    Shift+XF86MonBrightnessDown hotkey-overlay-title="Brightness set 1%"     repeat=false allow-when-locked=true { spawn "noctalia" "msg" "brightness-set 1"; }
+    Mod+XF86MonBrightnessUp     hotkey-overlay-title="Key brightness up"     repeat=false                        { spawn "noctalia" "msg" "keyboard-backlight-up"; }
+    Mod+XF86MonBrightnessDown   hotkey-overlay-title="Key brightness down"   repeat=false                        { spawn "noctalia" "msg" "keyboard-backlight-down"; }
+    XF86AudioMicMute            hotkey-overlay-title="Mute mic"              repeat=false                        { spawn "noctalia" "msg" "mic-mute"; }
 
-    Mod+O             repeat=false { toggle-overview; }
-    Mod+Alt+Space     repeat=false { toggle-overview; }
-    Mod+Shift+Slash   repeat=false { show-hotkey-overlay; }
-    Mod+Shift+E       repeat=false { quit; }
+    Mod+O                                                                  repeat=false                        { toggle-overview; }
+    Mod+Alt+Space                                                          repeat=false                        { toggle-overview; }
+    Mod+Shift+Slash                                                        repeat=false                        { show-hotkey-overlay; }
+    Mod+Shift+E                                                            repeat=false                        { quit; }
 }
 
 // animations {

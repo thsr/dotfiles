@@ -48,10 +48,12 @@ in
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  boot.loader.systemd-boot = {
-    enable = true;
-    configurationLimit = 10;
-    # timeout = 0;
+  boot.loader = {
+    systemd-boot = {
+      enable = true;
+      configurationLimit = 10;
+    };
+    timeout = 1;
   };
 
   networking.wireless.enable = true;
@@ -151,7 +153,12 @@ in
   ];
 
   # services.opensnitch.enable = true;
-  services.portmaster.enable = true;
+  # services.portmaster.enable = true;
+
+  services.mullvad-vpn = {
+    enable = true;
+    gui.enable = true;
+  };
 
   virtualisation.docker ={
     rootless = {
@@ -199,7 +206,7 @@ in
     fontconfig.defaultFonts = {
       sansSerif = [ "Lucida Grande" ];
       serif = [ "IBM Plex Serif" ];
-      monospace = [ "JetBrains Mono" ];
+      monospace = [ "Monaco" ];
     };
   };
 }

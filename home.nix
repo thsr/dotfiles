@@ -48,7 +48,7 @@
       "Net/ThemeName"         = "OS-X-Mavericks-1.2";
       "Net/IconThemeName"     = "Mac-OS-X-Lion-master";
       "Gtk/FontName"          = "Lucida Grande 9";
-      "Gtk/MonospaceFontName" = "JetBrains Mono Medium 10";
+      "Gtk/MonospaceFontName" = "Monaco 10";
       "Xft/DPI"               = 96;
     };
     xfwm4 = {
@@ -69,7 +69,7 @@
     icon-theme = "Mac-OS-X-Lion-master";
     color-scheme = "prefer-light";
     font-name = "Lucida Grande 9";
-    monospace-font-name = "JetBrains Mono Medium 10";
+    monospace-font-name = "Monaco 10";
     document-font-name = "Lucida Grande 9";
   };
 

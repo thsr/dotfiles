@@ -3,6 +3,12 @@ config_version = 14
 [accessibility]
 ui_scale = 1.0000000089406966
 
+[audio]
+enable_sounds = true
+enable_volume_sounds = true
+notification_sound = "/home/user1/dotfiles/notify.mp3"
+volume_change_sound = "/home/user1/dotfiles/navigation_start.mp3"
+
 [bar]
 order = [ "top", "bottom" ]
 
@@ -17,7 +23,7 @@ order = [ "top", "bottom" ]
     shadow = false
     start = [ "launcher", "workspaces", "taskbar" ]
     thickness = 25
-    widget_spacing = 10
+    widget_spacing = 16
 
     [bar.top]
     background_opacity = 1.0
@@ -29,7 +35,7 @@ order = [ "top", "bottom" ]
     shadow = false
     start = [ "cpu", "temp", "ram" ]
     thickness = 25
-    widget_spacing = 10
+    widget_spacing = 16
 
 [control_center]
 sidebar = "full"
@@ -38,15 +44,64 @@ sidebar = "full"
 background_opacity = 0.59999999999999998
 position = "top"
 
+[idle]
+behavior_order = [ "screen-off", "lock", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 300.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = false
+    timeout = 15.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    locked_timeout = 5.0
+    timeout = 150.0
+
+[lockscreen]
+wallpaper = "/home/user1/dotfiles/black_square.jpg"
+
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@DP-3" ]
+widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@eDP-1", "lockscreen-login-box@DP-3" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1920.0
+    cy = 1978.0
+    output = "DP-1"
+    placement_height = 2160.0
+    placement_width = 3840.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_variant"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@DP-3"]
     box_height = 196.0
@@ -217,16 +272,22 @@ transition = [ "fade" ]
 transition_duration = 24100
 
     [wallpaper.default]
-    path = "/home/user1/Pictures/walls/mojave_hours/1830.png"
+    path = "/home/user1/Pictures/walls/mojave_hours/1330.png"
 
     [wallpaper.last]
-    path = "/home/user1/Pictures/walls/mojave_hours/1830.png"
+    path = "/home/user1/Pictures/walls/mojave_hours/1330.png"
+
+    [wallpaper.monitors.DP-1]
+    path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
 
     [wallpaper.monitors.DP-3]
     path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/user1/Pictures/walls/mojave_hours/1830.png"
+    path = "/home/user1/Pictures/walls/mojave_hours/1330.png"
+
+[weather]
+enabled = false
 
 [widget.clock]
 format = "%a %b %-e %l:%M %p"
@@ -237,8 +298,16 @@ glyph = "grid-dots"
 [widget.media]
 hide_when_no_media = true
 
+[widget.network]
+show_label = false
+show_vpn_label = true
+vpn_status = "both"
+
 [widget.taskbar]
 only_active_workspace = true
 show_all_outputs = true
 show_window_title = true
 window_title_max_width = 150
+
+[widget.tray]
+hide_passive = false
