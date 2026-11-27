@@ -168,7 +168,9 @@
   home.packages = with pkgs; [
     agent-browser  # comes with some vars in home.sessionVariables above
     brave
+    dbeaver-bin
     ffmpeg
+    gcc
     ghostty
     go
     gthumb
