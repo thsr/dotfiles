@@ -152,7 +152,7 @@
 
   xdg.configFile."zed/settings.json".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/zed/settings.json";
   xdg.configFile."zed/keymap.json".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/zed/keymap.json";
-  xdg.configFile."zed/themes/Alabaster.json".source = ./.config/zed/themes/Alabaster.json;
+  xdg.configFile."zed/themes/Alabaster.json".source = ../.config/zed/themes/Alabaster.json;
   xdg.configFile."zed/themes/Plaster.json".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/zed/themes/Plaster.json";
 
   xdg.configFile."sublime-text-3/Packages/User/Preferences.sublime-settings".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/sublime-text-3/Packages/User/Preferences.sublime-settings";
@@ -212,7 +212,7 @@
     enable = true;
     shellAliases = {
       ll = "ls -lah --color=always --group-directories-first";
-      nrs = "sudo nixos-rebuild switch --flake ~/dotfiles#(hostname -s)";
+      nrs = "sudo nixos-rebuild switch --flake ~/dotfiles/nix#(hostname -s)";
     };
     # interactiveShellInit = ''
     #   fastfetch
@@ -236,7 +236,7 @@
   #   shellAliases = {
   #     ll = "ls -lah --color=always --group-directories-first";
   #     gs = "git status";
-  #     nrs = "sudo nixos-rebuild switch --flake ~/dotfiles#$(hostname -s)";
+  #     nrs = "sudo nixos-rebuild switch --flake ~/dotfiles/#$(hostname -s)";
   #   };
   #   initContent = ''
   #     PROMPT=$'\n%B%F{green}%n@%m%f:%F{blue}%~%f$ %b'

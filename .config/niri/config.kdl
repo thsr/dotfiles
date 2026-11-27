@@ -161,7 +161,7 @@ window-rule {
 window-rule {
     match app-id="firefox"
     match app-id="chromium-browser"
-    default-column-width { fixed 1400; }
+    default-column-width { fixed 1600; }
 }
 window-rule {
     match app-id="md.Obsidian"

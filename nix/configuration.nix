@@ -7,7 +7,7 @@ let
   lucidaGrande = pkgs.stdenvNoCC.mkDerivation {
     pname = "lucida-grande";
     version = "local";
-    src = ./fonts/lucida-grande;
+    src = ../fonts/lucida-grande;
     installPhase = ''
       install -Dm644 *.ttf -t $out/share/fonts/truetype/lucida-grande
     '';
@@ -15,7 +15,7 @@ let
   minlo = pkgs.stdenvNoCC.mkDerivation {
     pname = "minlo";
     version = "local";
-    src = ./fonts/minlo;
+    src = ../fonts/minlo;
     installPhase = ''
       install -Dm644 *.ttf -t $out/share/fonts/truetype/minlo
     '';
@@ -23,7 +23,7 @@ let
   monaco = pkgs.stdenvNoCC.mkDerivation {
     pname = "moncao";
     version = "local";
-    src = ./fonts/monaco;
+    src = ../fonts/monaco;
     installPhase = ''
       install -Dm644 *.ttf -t $out/share/fonts/truetype/monaco
     '';
@@ -31,7 +31,7 @@ let
   pragmataPro = pkgs.stdenvNoCC.mkDerivation {
     pname = "pragmata-pro";
     version = "local";
-    src = ./fonts/pragmata-pro;
+    src = ../fonts/pragmata-pro;
     installPhase = ''
       install -Dm644 *.ttf -t $out/share/fonts/truetype/pragmata-pro
     '';
@@ -39,7 +39,7 @@ let
   undefinedMedium = pkgs.stdenvNoCC.mkDerivation {
     pname = "undefined-medium";
     version = "local";
-    src = ./fonts/undefined-medium;
+    src = ../fonts/undefined-medium;
     installPhase = ''
       install -Dm644 *.ttf -t $out/share/fonts/truetype/undefined-medium
     '';
@@ -168,7 +168,7 @@ in
     autoPrune.enable = true;
   };
 
-  environment.etc."brave/policies/managed/BraveDebloater.json".source = ./chromium/BraveDebloater.json;
+  environment.etc."brave/policies/managed/BraveDebloater.json".source = ../chromium/BraveDebloater.json;
 
 
   # %%% fonts %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
