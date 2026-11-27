@@ -4,8 +4,8 @@
   networking.hostName = "nixos";
 
   imports = [
-    ./configuration.nix
-    ./hardware-configuration-nixos.nix
+    ../configuration.nix
+    ./hardware-configuration.nix
   ];
 
   services.xserver.videoDrivers = [ "nvidia" ];

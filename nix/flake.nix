@@ -31,12 +31,12 @@
     {
       nixosConfigurations = {
         nixos = mkHost {
-          configuration = ./configuration-nixos.nix;
-          home = ./home-nixos.nix;
+          configuration = ./nixos/configuration.nix;
+          home = ./nixos/home.nix;
         };
         device1 = mkHost {
-          configuration = ./configuration-device1.nix;
-          home = ./home-device1.nix;
+          configuration = ./device1/configuration.nix;
+          home = ./device1/home.nix;
         };
       };
     };

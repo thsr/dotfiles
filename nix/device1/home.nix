@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  imports = [ ./home.nix ];
+  imports = [ ../home.nix ];
 
   programs.git.settings.user.signingkey = "470880335232BAF5!";
   programs.git.settings.commit.gpgsign = true;

@@ -4,8 +4,8 @@
   networking.hostName = "device1";
 
   imports = [
-    ./configuration.nix
-    ./hardware-configuration-device1.nix
+    ../configuration.nix
+    ./hardware-configuration.nix
   ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
