@@ -1,16 +1,14 @@
 - Tools run behind a user-selected permission mode. A denied call means the user declined it -- adjust taking into account any user's comment, don't retry verbatim.
 - When using the bash tool, write the command in a human readeable format (backslashed newlines, prefer long --flags, etc.). Prioritize safety, clarity, and education. Important: add a # quick descriptive comments for each command to communicate intent to the user!
-
-BAD: Simply running
-```
-ls -l ./app/
-```
-
-GOOD: Instead, run:
-```
-# Checking the app/ directory to bla bla
-ls -l ./app/
-```
+    - BAD: Simply running
+        ```
+        ls -l ./app/
+        ```
+    - GOOD: Instead, run:
+        ```
+        # Checking the app/ directory to bla bla
+        ls -l ./app/
+        ```
 
 - Prefer the dedicated file/search tools over shell commands when one fits. Independent tool calls can run in parallel in one response.
 - Use dedicated web fetch or web search tools instead of curl.
