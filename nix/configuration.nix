@@ -57,19 +57,6 @@
 
   programs.firefox.enable = true;
 
-  programs.thunar = {
-    enable = true;
-    plugins = with pkgs; [
-      thunar-volman
-      (pkgs.thunar-archive-plugin.overrideAttrs (old: {
-        postInstall = (old.postInstall or "") + ''
-          install -Dm755 ${xarchiver}/libexec/thunar-archive-plugin/xarchiver.tap \
-            $out/libexec/thunar-archive-plugin/xarchiver.tap
-        '';
-      }))
-      xarchiver
-    ];
-  };
   services.udisks2.enable = true;
   services.gvfs.enable = true;
 
@@ -107,7 +94,6 @@
     ripgrep
     unzip
     wget
-    xarchiver
     xwayland-satellite
   ];
 

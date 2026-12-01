@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 
 {
   networking.hostName = "nixos";
@@ -26,6 +26,21 @@
     enable = true;
     useNautilus = false;
   };
+
+  programs.thunar = {
+    enable = true;
+    plugins = with pkgs; [
+      thunar-volman
+      (pkgs.thunar-archive-plugin.overrideAttrs (old: {
+        postInstall = (old.postInstall or "") + ''
+          install -Dm755 ${xarchiver}/libexec/thunar-archive-plugin/xarchiver.tap \
+            $out/libexec/thunar-archive-plugin/xarchiver.tap
+        '';
+      }))
+      xarchiver
+    ];
+  };
+  environment.systemPackages = [ pkgs.xarchiver ];
 
   # Configure keymap in X11
   services.xserver.xkb = {

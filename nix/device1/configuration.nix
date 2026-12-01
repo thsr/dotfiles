@@ -6,6 +6,7 @@
   imports = [
     ../configuration.nix
     ./hardware-configuration.nix
+    inputs.luciole.nixosModules.default
   ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -28,6 +29,8 @@
     enable = true;
     useNautilus = false;
   };
+  programs.luciole.enable = true;
+
   # programs.xfconf.enable = true;
 
   # services.xserver = {

@@ -112,8 +112,9 @@ window-rule {
 }
 window-rule {
     match app-id="Thunar|thunar"
+    match app-id="dev.noctalia.luciole"
     default-column-width { fixed 1000; }
-    default-window-height { fixed 1000; }
+    default-window-height { fixed 900; }
 }
 window-rule {
     match app-id="sublime_text"
@@ -205,7 +206,8 @@ binds {
     Mod+B       repeat=false { spawn "chromium"; }
     Mod+V       repeat=false { spawn "ghostty"; }
     Mod+Return  repeat=false { spawn "ghostty"; }
-    Mod+D       repeat=false { spawn "thunar"; }
+    Mod+S       repeat=false { spawn "thunar"; }
+    Mod+D       repeat=false { spawn "luciole"; }
     Mod+T       repeat=false { toggle-window-floating; }
     Mod+X       repeat=false { close-window; }
     Mod+C       repeat=false { center-column; }
