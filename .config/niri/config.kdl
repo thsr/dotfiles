@@ -40,6 +40,11 @@ cursor {
     xcursor-theme "Adwaita"
     xcursor-size 20
 }
+gestures {
+    hot-corners {
+        off
+    }
+}
 layout {
     gaps 100
     background-color "transparent"
@@ -233,6 +238,8 @@ binds {
 
     Mod+Alt+Up      cooldown-ms=50 { move-window-up-or-to-workspace-up; }
     Mod+Alt+Down    cooldown-ms=50 { move-window-down-or-to-workspace-down; }
+    Mod+Alt+Prior   cooldown-ms=50 { move-workspace-to-monitor-up; }
+    Mod+Alt+Next    cooldown-ms=50 { move-workspace-to-monitor-down; }
     Mod+Alt+Left    cooldown-ms=50 { move-column-left-or-to-monitor-left; }
     Mod+Alt+Right   cooldown-ms=50 { move-column-right-or-to-monitor-right; }
     Mod+Alt+H       cooldown-ms=50 { consume-or-expel-window-left; }

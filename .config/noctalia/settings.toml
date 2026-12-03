@@ -1,4 +1,4 @@
-config_version = 14
+config_version = 20
 
 [accessibility]
 ui_scale = 1.0000000089406966
@@ -13,32 +13,48 @@ volume_change_sound = "/home/user1/dotfiles/navigation_start.mp3"
 order = [ "top", "bottom" ]
 
     [bar.bottom]
-    background_opacity = 1.0
-    center = []
+    background_opacity = 0.32999999262392521
     end = [ "clipboard", "wallpaper", "session" ]
     margin_ends = 0
     position = "bottom"
+    radius = 0
     radius_bottom_left = 0
     radius_bottom_right = 0
     shadow = false
-    start = [ "launcher", "workspaces", "taskbar" ]
-    thickness = 25
+    start = [ "workspaces", "taskbar" ]
+    thickness = 18
     widget_spacing = 16
 
     [bar.top]
-    background_opacity = 1.0
+    background_opacity = 0.32999999262392521
     center = [ "privacy" ]
-    end = [ "media", "tray", "notifications", "network", "brightness", "bluetooth", "volume", "battery", "clock" ]
+    end = [
+        "cpu",
+        "temp",
+        "ram",
+        "network_rx",
+        "network_tx",
+        "media",
+        "tray",
+        "notifications",
+        "network",
+        "brightness",
+        "bluetooth",
+        "volume",
+        "battery",
+        "clock"
+    ]
     margin_ends = 0
-    radius_top_left = 0
-    radius_top_right = 0
-    shadow = false
-    start = [ "cpu", "temp", "ram" ]
-    thickness = 25
+    radius = 0
+    start = [ "Logo", "Bold1", "MenuFile", "MenuHelp" ]
+    thickness = 18
     widget_spacing = 16
 
 [control_center]
 sidebar = "full"
+
+[desktop_widgets]
+enabled = false
 
 [dock]
 background_opacity = 0.59999999999999998
@@ -50,7 +66,7 @@ behavior_order = [ "screen-off", "lock", "lock-and-suspend" ]
     [idle.behavior.lock]
     action = "lock"
     enabled = true
-    timeout = 300.0
+    timeout = 660.0
 
     [idle.behavior.lock-and-suspend]
     action = "lock_and_suspend"
@@ -61,9 +77,13 @@ behavior_order = [ "screen-off", "lock", "lock-and-suspend" ]
     action = "screen_off"
     enabled = true
     locked_timeout = 5.0
-    timeout = 150.0
+    timeout = 600.0
 
 [lockscreen]
+blur_intensity = 0.0
+tint_intensity = 0.0
+transition = [ "fade" ]
+transition_duration = 200
 wallpaper = "/home/user1/dotfiles/black_square.jpg"
 
 [lockscreen_widgets]
@@ -88,7 +108,7 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@eDP-1", "loc
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -115,7 +135,7 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@eDP-1", "loc
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -142,7 +162,7 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@eDP-1", "loc
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -260,34 +280,59 @@ corner_radius_scale = 0.5000000074505806
 
 [theme]
 community_palette = "Monochrome"
-custom_palette = "plaster"
+custom_palette = "shellster"
 mode = "light"
-shell_mode = "light"
 source = "custom"
 wallpaper_scheme = "m3-monochrome"
+
+    [theme.templates]
+    builtin_ids = [ "luciole" ]
 
 [wallpaper]
 edge_smoothness = 0.73999998345971107
 transition = [ "fade" ]
-transition_duration = 24100
+transition_duration = 9400
 
     [wallpaper.default]
-    path = "/home/user1/Pictures/walls/mojave_hours/1500.png"
+    path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
 
     [wallpaper.last]
-    path = "/home/user1/Pictures/walls/mojave_hours/1500.png"
+    path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/user1/Pictures/walls/mojave_hours/0400.png"
+    path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
 
     [wallpaper.monitors.DP-3]
     path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/user1/Pictures/walls/mojave_hours/1500.png"
+    path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
 
 [weather]
 enabled = false
+
+[widget.Bold1]
+custom_label = "Finder"
+font_weight = 700
+glyph = ""
+type = "custom_button"
+
+[widget.Logo]
+glyph = "brand-apple-filled"
+type = "custom_button"
+
+    [widget.Logo.actions]
+    left = "annotate"
+
+[widget.MenuFile]
+custom_label = "File"
+glyph = ""
+type = "custom_button"
+
+[widget.MenuHelp]
+glyph = ""
+label = "Help"
+type = "custom_button"
 
 [widget.clock]
 format = "%a %b %-e %l:%M %p"
@@ -303,8 +348,14 @@ show_label = false
 show_vpn_label = true
 vpn_status = "both"
 
+[widget.network_rx]
+network_speed_unit = "kb"
+
+[widget.network_tx]
+network_speed_unit = "kb"
+
 [widget.taskbar]
-inactive_opacity = 0.67000000000000004
+inactive_opacity = 0.5
 only_active_workspace = true
 show_window_title = true
 window_title_max_width = 150
@@ -313,5 +364,5 @@ window_title_max_width = 150
 hide_passive = false
 
 [widget.workspaces]
-empty_color = "surface_variant"
+empty_color = "surface_container"
 occupied_color = "tertiary"

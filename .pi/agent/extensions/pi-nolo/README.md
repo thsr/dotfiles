@@ -28,7 +28,7 @@ Every time the agent tries to:
 - **Edit a file** — confirms with the file path; shows a pre-rendered diff preview before the tool finishes executing
 - **Run a bash command** — auto-approves safe read-only commands; confirms everything else
 
-You get a dialog: Enter to allow, Escape to block.
+The dialog offers **Yes**, **No**, and **No, send a message**. Choose the third option to block the tool and send typed feedback as a user message in the current run. Cancel the text field to return to the permission choices. Submitting an empty message blocks without sending anything.
 
 In non-interactive mode (no UI, e.g. `pi -p` or `--mode json`) nothing is gated by default, since there is no way to confirm. Enable **strict non-interactive** mode to instantly block anything that would have required confirmation instead:
 

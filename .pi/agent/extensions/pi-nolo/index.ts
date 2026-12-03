@@ -50,6 +50,7 @@
 import { createBashToolDefinition, createEditToolDefinition, type ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { resolve, sep } from "node:path";
 import { accessSync, constants, statSync } from "node:fs";
+import { inspect } from "node:util";
 import { loadConfig, DEFAULT_SAFE_PREFIXES, DEFAULT_DANGEROUS_PATTERNS, DEFAULT_SEGMENT_DANGEROUS_PATTERNS } from "./src/config.js";
 import { isSafeCommand } from "./src/safety.js";
 import type { ToolDecision } from "./src/types.js";
@@ -258,16 +259,12 @@ export default function (pi: ExtensionAPI) {
 
   // Runs the gating rules for one tool call, asking the user when needed.
   const decide = async (toolName: string, input: any, ctx: any): Promise<ToolDecision> => {
-    if (yolo.mode === "nolo") {
-      if (!ctx.hasUI) return { block: true, reason: "Blocked by nolo: approval requires a UI" };
-      const confirmed = await ctx.ui.confirm(`Allow ${toolName}?`, JSON.stringify(input, null, 2));
-      return confirmed ? undefined : { block: true, reason: "Blocked by user" };
-    }
+    const confirmEveryTool = yolo.mode === "nolo";
 
-    // Non-interactive (e.g. `pi -p` / --mode json): no way to confirm.
-    // Default: don't gate. In strict mode: instantly block anything that
-    // would have required confirmation (write/edit and unsafe bash).
+    // Non-interactive mode cannot ask for approval. Outside nolo, strict mode
+    // blocks writes/edits and unsafe bash; otherwise calls go through.
     if (!ctx.hasUI) {
+      if (confirmEveryTool) return { block: true, reason: "Blocked by nolo: approval requires a UI" };
       if (!strictNonInteractive) return undefined;
       if (toolName === "write" || toolName === "edit") {
         return {
@@ -292,31 +289,46 @@ export default function (pi: ExtensionAPI) {
       return undefined;
     }
 
-    if (toolName === "write") {
-      if (yolo.mode === "full") return undefined;
-      if (yolo.mode === "writes" && !isOutsideRoot(input.path as string)) return undefined;
+    if (yolo.mode === "full") return undefined;
 
+    const ask = async (title: string, message: string): Promise<ToolDecision> => {
+      // Keep multiline previews, but don't let tool arguments inject terminal control codes.
+      const preview = message.replace(/[\x00-\x08\x0b-\x1f\x7f-\x9f]/g, (char) =>
+        `\\x${char.charCodeAt(0).toString(16).padStart(2, "0")}`,
+      );
+      const denyWithMessage = "No, send a message";
+      const signal = ctx.signal;
+      while (!signal?.aborted) {
+        const choice = await ctx.ui.select(`${title}\n${preview}`, ["Yes", "No", denyWithMessage], { signal });
+        if (signal?.aborted) break;
+        if (choice === "Yes") return undefined;
+        if (choice !== denyWithMessage) break;
+
+        const reply = await ctx.ui.input("Deny permission and send a message to the agent", undefined, { signal });
+        if (reply === undefined) continue; // Canceling the text field returns to the permission choices.
+        if (reply.trim() && !signal?.aborted) pi.sendUserMessage(reply, { deliverAs: "steer" });
+        break;
+      }
+      return { block: true, reason: "Blocked by user" };
+    };
+
+    if (toolName === "write" || toolName === "edit") {
       const path = input.path as string;
-      const content = (input.content as string) ?? "";
-      const lines = content.split("\n").length;
+      const scoped = yolo.mode === "writes";
+      if (scoped && !isOutsideRoot(path)) return undefined;
 
-      const title = yolo.mode === "writes" ? "Write outside project root?" : "Write file?";
-      const confirmed = await ctx.ui.confirm(title, `${path} (${lines} lines)`);
-      if (!confirmed) return { block: true, reason: "Blocked by user" };
+      const action = toolName === "write" ? "Write" : "Edit";
+      const title = scoped ? `${action} outside project root?` : `${action} file?`;
+      if (toolName === "edit") return ask(title, path);
 
-    } else if (toolName === "edit") {
-      if (yolo.mode === "full") return undefined;
-      if (yolo.mode === "writes" && !isOutsideRoot(input.path as string)) return undefined;
+      const lines = ((input.content as string) ?? "").split("\n").length;
+      return ask(title, `${path} (${lines} ${lines === 1 ? "line" : "lines"})`);
+    }
 
-      const title = yolo.mode === "writes" ? "Edit outside project root?" : "Edit file?";
-      const confirmed = await ctx.ui.confirm(title, input.path as string);
-      if (!confirmed) return { block: true, reason: "Blocked by user" };
-
-    } else if (toolName === "bash") {
-      if (yolo.mode === "full") return undefined;
-
+    if (toolName === "bash") {
       const command = input.command as string;
       if (
+        !confirmEveryTool &&
         isSafeCommand(command, safePrefixes, dangerousRegexes, segmentDangerousRegexes, {
           isExecutableDir,
         })
@@ -324,13 +336,23 @@ export default function (pi: ExtensionAPI) {
         return undefined;
       }
 
-      const firstLine = command.split("\n")[0];
-      const preview = command.includes("\n") ? `${firstLine}...` : firstLine;
-      const confirmed = await ctx.ui.confirm("Run command?", preview);
-      if (!confirmed) return { block: true, reason: "Blocked by user" };
+      const timeout = input.timeout === undefined ? "" : `\n\nTimeout: ${input.timeout}s`;
+      return ask("Run command?", `${command}${timeout}`);
     }
 
-    return undefined;
+    if (!confirmEveryTool) return undefined;
+
+    if (toolName === "read") {
+      const details = [input.path];
+      if (input.offset !== undefined) details.push(`Start at line: ${input.offset}`);
+      if (input.limit !== undefined) details.push(`Maximum lines: ${input.limit}`);
+      return ask("Read file?", details.join("\n"));
+    }
+
+    const argumentsList = Object.entries(input).map(([name, value]) =>
+      `${name}: ${inspect(value, { depth: null, maxArrayLength: null, maxStringLength: null })}`,
+    );
+    return ask(`Allow ${toolName}?`, argumentsList.join("\n") || "No arguments");
   };
 
   registerPendingAwareEditTool(pi, decide);
