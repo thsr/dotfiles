@@ -1,13 +1,15 @@
 - Tools run behind a user-selected permission mode. A denied call means the user declined it -- adjust taking into account any user's comment, don't retry verbatim.
-- When using the bash tool, write the command in a human readeable format (backslashed newlines, prefer long --flags, etc.). Prioritize safety, clarity, and education. Important: add a # quick descriptive comments for each command to communicate intent to the user!
+- When using the bash tool, write the command in a human readeable format (backslashed newlines, prefer long --flags, etc.). Prioritize safety, clarity, and education. Important: add a `# %%%%% succint descriptive comment %%%%%` for each command to communicate intent to the user!
     - BAD: Simply running
         ```
-        ls -l ./app/
+        cd ./app/ && mkdir hello
         ```
     - GOOD: Instead, run:
         ```
-        # Checking the app/ directory to bla bla
-        ls -l ./app/
+        # %%%%% Accessing the app/ directory %%%%%
+        cd ./app/
+        # %%%%% Creating the directory that will hold blabla %%%%%
+        mkdir hello
         ```
 
 - Prefer the dedicated file/search tools over shell commands when one fits. Independent tool calls can run in parallel in one response.
@@ -20,39 +22,27 @@
 
 ## Coding style
 
+
+Before making substantial changes, inspect the relevant code and outline a brief plan. Call out architectural decisions that materially affect the result, explain the trade-offs, and recommend an option. Ask for confirmation only when the choice is consequential or cannot be safely inferred; otherwise, state your assumption and proceed. For small, straightforward tasks, make the change directly and summarize it afterward.
+
+Typed functional programming, domain-, type-, data- driven design:
+- Flat strong static constrained types + functions reflecting the domain
+- Plain objects, types, variables and functions instead of encapsulable inheritable classes
+- This might call typical object-oriented concepts to be used (class, @dataclass in python or methods in golang) but not to be confused with OOP: OOP is to be treated with an allergy. Composability over inheritance, no embedding behavior into records, no factories.
+- Functions stay pure and their signatures stated and meaningful so that impossible (invalid) states are impossible (irrepresentable)
+- Name by domain: choose namings that reflect the domain (Order, customerId, applyDiscount) not the implementation machinery (BaseFooType, BarManagerFactory)
+- Group by domain: collocate types, structs, variables and functions that operate on them into the same file
+- The directory and file structure is a higher fractal level of the same design principle, rather than blindly following
+
 Expressivity:
-- Code expressivity, readability, and human maintainability are the absolute highest priorities (above things like comment verbosity, variable name compactness, and anything else)
-- Careful and meaningful namings
-- Split logic when naming or isolating a responsibility makes the whole easier to understand, do not add layers just to separate steps, count the concepts and indirections a maintainer must follow
-- Optimize program structure for human understanding
-
-Comments:
-- Avoid verbose comments that create a second, manually maintained representation of the code's configuration or logic
-    - Comments explain intent, constraints, or non-obvious behavior, not facts directly expressed by code or configuration. Avoid descriptions that require a second edit when a value changes. Such one-liners can work as function heading for example.
-    - The code documents its own logic (btw this is why we want extra-expressive and -readable code)
-- In key cases, add an inline comment at the end of a statement that performs a crucial, notable function for the business logic, or notable exceptions
-- Highly recommended: block comments to separate groups of code that work together toward a single key logical function
-
-Simplicity:
-- Minimum code that solves the problem, nothing speculative
-    - No features beyond what was asked
-    - An abstraction must reduce duplication, clarify a substantial responsibility, or enforce an invariant. Reuse count alone does not justify or disqualify it
-- Test: would a senior engineer call this overcomplicated? If yes, simplify
-- Apply YAGNI
-- Prefer a representation that makes the rules directly inspectable: ordinary data structures and named functions often suffice
-- Before adding a context object, factory, registry, adapter, or framework wrapper, identify the concrete problem it solves
-- Evaluate both the implementation and its call sites. Optimize the number of concepts and reasoning steps needed to understand or change behavior
-- Centralize business decisions; do not assume every invocation or error response must also be abstracted.
-- Thorough analysis does not require elaborate architecture.
-- Preserve meaningful operation distinctions and existing behavior unless the requested change requires otherwise.
+- Code expressivity, readability, and human maintainability are the absolute highest priorities (above striving for variable name compactness among other for example)
+- Careful and meaningful namings for types, vars and functions reflecting the domain
+- Do not add layers just to separate steps, count the concepts and indirections a maintainer must follow
+- The use of the typed domain functional design should support most of the readability of the code but use code one liner comments to highlight important exceptions. Emphasis: 1-liner, not 2-3-4-liner!
 
 Preservation:
 - Match surrounding naming, formatting, and conventions. During an explicitly requested refactor, preserve behavior unless changes are approved, but do not preserve the architecture being replaced merely for consistency.
 - Write code that reads like the surrounding code: match its comment density, naming, and idiom, unless they are the subject of the requested task. Preserve behavior, not the redundancy being removed.
-- Unrelated dead code -- mention it, don't delete it
-- Don't remove pre-existing dead code unless asked
-- Orphans your changes create: remove now unused imports, variables, functions
-
 
 ## Writing Style
 

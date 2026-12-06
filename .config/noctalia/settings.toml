@@ -128,6 +128,8 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@eDP-1", "loc
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -155,6 +157,8 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@eDP-1", "loc
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -162,11 +166,11 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@eDP-1", "loc
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 1152.0
-    cy = 1221.5999755859375
+    cx = 960.0
+    cy = 1017.9999389648438
     output = "eDP-1"
-    placement_height = 1440.0
-    placement_width = 2304.0
+    placement_height = 1200.0
+    placement_width = 1920.0
     rotation = 0.0
     type = "login_box"
 
@@ -182,6 +186,8 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@eDP-1", "loc
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -306,10 +312,10 @@ transition = [ "fade" ]
 transition_duration = 9400
 
     [wallpaper.default]
-    path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
+    path = "/home/user1/Pictures/walls/mojave_hours/1800.png"
 
     [wallpaper.last]
-    path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
+    path = "/home/user1/Pictures/walls/mojave_hours/1800.png"
 
     [wallpaper.monitors.DP-1]
     path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
@@ -318,7 +324,7 @@ transition_duration = 9400
     path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
+    path = "/home/user1/Pictures/walls/mojave_hours/1800.png"
 
 [weather]
 enabled = false

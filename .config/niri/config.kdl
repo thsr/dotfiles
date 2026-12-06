@@ -103,7 +103,7 @@ output "DP-1" {
 output "eDP-1" {
     mode "2880x1800@60.000"
     position x=0 y=0
-    scale 1.25
+    scale 1.5
     layout {
         gaps 15
     }
@@ -118,8 +118,8 @@ window-rule {
 window-rule {
     match app-id="Thunar|thunar"
     match app-id="dev.noctalia.luciole"
-    default-column-width { fixed 1000; }
-    default-window-height { fixed 900; }
+    default-column-width { fixed 1100; }
+    default-window-height { fixed 800; }
 }
 window-rule {
     match app-id="sublime_text"

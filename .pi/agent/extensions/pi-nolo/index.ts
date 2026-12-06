@@ -48,6 +48,7 @@
  */
 
 import { createBashToolDefinition, createEditToolDefinition, type ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { truncateToWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
 import { resolve, sep } from "node:path";
 import { accessSync, constants, statSync } from "node:fs";
 import { inspect } from "node:util";
@@ -291,11 +292,32 @@ export default function (pi: ExtensionAPI) {
 
     if (yolo.mode === "full") return undefined;
 
-    const ask = async (title: string, message: string): Promise<ToolDecision> => {
+    const ask = async (
+      title: string,
+      message: string,
+      previewLimit?: { maxLines: number; footer?: string },
+    ): Promise<ToolDecision> => {
       // Keep multiline previews, but don't let tool arguments inject terminal control codes.
-      const preview = message.replace(/[\x00-\x08\x0b-\x1f\x7f-\x9f]/g, (char) =>
+      let preview = message.replace(/[\x00-\x08\x0b-\x1f\x7f-\x9f]/g, (char) =>
         `\\x${char.charCodeAt(0).toString(16).padStart(2, "0")}`,
       );
+      if (previewLimit) {
+        // Match Pi's dialog padding and tab expansion when counting wrapped lines.
+        const width = ctx.mode === "tui"
+          ? Math.max(1, (process.stdout.columns || Number(process.env.COLUMNS) || 80) - 2)
+          : undefined;
+        const previewLines = (text: string) => width === undefined
+          ? text.split("\n")
+          : wrapTextWithAnsi(text.replaceAll("\t", "   "), width);
+        const lines = previewLines(preview);
+        const footerLines = previewLimit.footer ? previewLines(previewLimit.footer) : [];
+        const commandRows = Math.max(1, previewLimit.maxLines - footerLines.length);
+        if (lines.length > commandRows) {
+          const omitted = "... (command continues)";
+          lines.splice(commandRows - 1, lines.length, width === undefined ? omitted : truncateToWidth(omitted, width));
+        }
+        preview = [...lines, ...footerLines].slice(0, previewLimit.maxLines).join("\n");
+      }
       const denyWithMessage = "No, send a message";
       const signal = ctx.signal;
       while (!signal?.aborted) {
@@ -336,8 +358,8 @@ export default function (pi: ExtensionAPI) {
         return undefined;
       }
 
-      const timeout = input.timeout === undefined ? "" : `\n\nTimeout: ${input.timeout}s`;
-      return ask("Run command?", `${command}${timeout}`);
+      const timeout = input.timeout === undefined ? undefined : `Timeout: ${input.timeout}s`;
+      return ask("Run command?", command, { maxLines: 10, footer: timeout });
     }
 
     if (!confirmEveryTool) return undefined;
