@@ -41,6 +41,14 @@ let
       install -Dm644 *.ttf -t $out/share/fonts/truetype/undefined-medium
     '';
   };
+  victorMono = pkgs.stdenvNoCC.mkDerivation {
+    pname = "victor-mono";
+    version = "local";
+    src = ../fonts/victor-mono;
+    installPhase = ''
+      install -Dm644 *.otf -t $out/share/fonts/truetype/victor-mono
+    '';
+  };
 in
 {
   fonts = {
@@ -65,6 +73,7 @@ in
       source-code-pro
       undefinedMedium    # * 7.5pt
       unifont            # 12pt
+      victorMono         # *
       # from let block (*)
     ]) ++ (map
       (variant: pkgs.iosevka-bin.override { inherit variant; })

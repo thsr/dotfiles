@@ -13,21 +13,26 @@ volume_change_sound = "/home/user1/dotfiles/navigation_start.mp3"
 order = [ "top", "bottom" ]
 
     [bar.bottom]
-    background_opacity = 0.32999999262392521
+    background_opacity = 0.0
+    center = [ "taskbar" ]
+    compositor_blur = false
+    concave_edge_corners = false
     end = [ "clipboard", "wallpaper", "session" ]
     margin_ends = 0
     position = "bottom"
-    radius = 0
     radius_bottom_left = 0
-    radius_bottom_right = 0
+    radius_bottom_right = 1
+    radius_top_left = 0
+    radius_top_right = 0
     shadow = false
-    start = [ "workspaces", "taskbar" ]
+    start = [ "workspaces" ]
     thickness = 18
     widget_spacing = 16
 
     [bar.top]
-    background_opacity = 0.32999999262392521
+    background_opacity = 0.4999999888241291
     center = [ "privacy" ]
+    concave_edge_corners = false
     end = [
         "cpu",
         "temp",
@@ -46,7 +51,11 @@ order = [ "top", "bottom" ]
     ]
     margin_ends = 0
     radius = 0
-    start = [ "Logo", "Bold1", "MenuFile", "MenuHelp" ]
+    radius_bottom_left = 0
+    radius_bottom_right = 0
+    radius_top_left = 1
+    radius_top_right = 1
+    start = [ "Logo", "Bold1", "MenuFile", "MenuEdit", "MenuClippy" ]
     thickness = 18
     widget_spacing = 16
 
@@ -217,7 +226,6 @@ enabled = [ "local/solar-position-wallpaper", "thsr/solar-dynamic-wallpaper" ]
 
 [shell]
 button_borders = false
-corner_radius_scale = 0.5000000074505806
 
     [shell.animation]
     speed = 3.35000004991889
@@ -232,6 +240,10 @@ corner_radius_scale = 0.5000000074505806
     session_placement = "floating"
     session_position = "center"
     transparency_mode = "soft"
+
+    [shell.screen_corners]
+    enabled = true
+    size = 1
 
     [[shell.session.actions]]
     action = "lock"
@@ -312,9 +324,9 @@ transition_duration = 9400
 enabled = false
 
 [widget.Bold1]
-custom_label = "Finder"
 font_weight = 700
 glyph = ""
+label = "Microslop Winbows"
 type = "custom_button"
 
 [widget.Logo]
@@ -324,15 +336,24 @@ type = "custom_button"
     [widget.Logo.actions]
     left = "annotate"
 
+[widget.MenuClippy]
+glyph = ""
+label = "Ask Clippy"
+type = "custom_button"
+
+[widget.MenuEdit]
+glyph = ""
+label = "Edit"
+type = "custom_button"
+
 [widget.MenuFile]
 custom_label = "File"
 glyph = ""
 type = "custom_button"
 
-[widget.MenuHelp]
-glyph = ""
-label = "Help"
-type = "custom_button"
+[widget.battery]
+display_mode = "graphic"
+scale = 0.90000000000000013
 
 [widget.clock]
 format = "%a %b %-e %l:%M %p"
@@ -355,7 +376,11 @@ network_speed_unit = "kb"
 network_speed_unit = "kb"
 
 [widget.taskbar]
-inactive_opacity = 0.5
+capsule = true
+capsule_fill = "surface"
+capsule_opacity = 0.5
+inactive_opacity = 0.40000000000000002
+item_spacing = 5
 only_active_workspace = true
 show_window_title = true
 window_title_max_width = 150
@@ -364,5 +389,7 @@ window_title_max_width = 150
 hide_passive = false
 
 [widget.workspaces]
-empty_color = "surface_container"
-occupied_color = "tertiary"
+active_pill_size = 0.95000000000000007
+empty_color = "tertiary"
+focused_color = "tertiary_container"
+focused_output_only = true

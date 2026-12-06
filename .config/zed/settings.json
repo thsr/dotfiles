@@ -16,7 +16,7 @@
 
   // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   "text_rendering_mode": "grayscale",
-  "buffer_font_family": "JetBrains Mono",
+  "buffer_font_family": "Victor Mono",
   "buffer_font_features": {
     "calt": false,
     "liga": false,
@@ -24,7 +24,7 @@
     "clig": false,
     "hlig": false
   },
-  "buffer_font_size": 14,
+  "buffer_font_size": 15,
   "buffer_font_weight": 400,
   "buffer_line_height": "standard",
   "ui_font_family": "Trebuchet MS",

@@ -223,6 +223,11 @@ binds {
     Mod+equal         { set-window-width "+10%"; }
     Mod+Alt+minus     { set-window-height "-10%"; }
     Mod+Alt+equal     { set-window-height "+10%"; }
+    // For kbs with RMod = Mod+Shift
+    Mod+Shift+minus         { set-window-width "-10%"; }
+    Mod+Shift+equal         { set-window-width "+10%"; }
+    Mod+Shift+Alt+minus     { set-window-height "-10%"; }
+    Mod+Shift+Alt+equal     { set-window-height "+10%"; }
 
     Mod+Prior   { focus-workspace-up; }
     Mod+Next    { focus-workspace-down; }
