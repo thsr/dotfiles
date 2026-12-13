@@ -17,7 +17,7 @@ order = [ "top", "bottom" ]
     center = [ "taskbar" ]
     compositor_blur = false
     concave_edge_corners = false
-    end = [ "clipboard", "wallpaper", "session" ]
+    end = []
     margin_ends = 0
     position = "bottom"
     radius_bottom_left = 0
@@ -43,7 +43,6 @@ order = [ "top", "bottom" ]
         "tray",
         "notifications",
         "network",
-        "brightness",
         "bluetooth",
         "volume",
         "battery",
@@ -55,7 +54,7 @@ order = [ "top", "bottom" ]
     radius_bottom_right = 0
     radius_top_left = 1
     radius_top_right = 1
-    start = [ "Logo", "Bold1", "MenuFile", "MenuEdit", "MenuClippy" ]
+    start = [ "session", "Bold1", "MenuFile", "MenuEdit", "MenuTools" ]
     thickness = 18
     widget_spacing = 16
 
@@ -312,10 +311,10 @@ transition = [ "fade" ]
 transition_duration = 9400
 
     [wallpaper.default]
-    path = "/home/user1/Pictures/walls/mojave_hours/1800.png"
+    path = "/home/user1/Pictures/walls/mojave_hours/2200.png"
 
     [wallpaper.last]
-    path = "/home/user1/Pictures/walls/mojave_hours/1800.png"
+    path = "/home/user1/Pictures/walls/mojave_hours/2200.png"
 
     [wallpaper.monitors.DP-1]
     path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
@@ -324,7 +323,7 @@ transition_duration = 9400
     path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/user1/Pictures/walls/mojave_hours/1800.png"
+    path = "/home/user1/Pictures/walls/mojave_hours/2200.png"
 
 [weather]
 enabled = false
@@ -333,18 +332,6 @@ enabled = false
 font_weight = 700
 glyph = ""
 label = "Microslop Winbows"
-type = "custom_button"
-
-[widget.Logo]
-glyph = "brand-apple-filled"
-type = "custom_button"
-
-    [widget.Logo.actions]
-    left = "annotate"
-
-[widget.MenuClippy]
-glyph = ""
-label = "Ask Clippy"
 type = "custom_button"
 
 [widget.MenuEdit]
@@ -357,12 +344,17 @@ custom_label = "File"
 glyph = ""
 type = "custom_button"
 
+[widget.MenuTools]
+glyph = ""
+label = "Tools"
+type = "custom_button"
+
 [widget.battery]
 display_mode = "graphic"
 scale = 0.90000000000000013
 
 [widget.clock]
-format = "%a %b %-e %l:%M %p"
+format = "%a %b %-e %l:%M"
 
 [widget.launcher]
 glyph = "grid-dots"
@@ -380,6 +372,9 @@ network_speed_unit = "kb"
 
 [widget.network_tx]
 network_speed_unit = "kb"
+
+[widget.session]
+glyph = "brand-apple-filled"
 
 [widget.taskbar]
 capsule = true

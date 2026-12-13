@@ -75,19 +75,17 @@
       publicShare = "${config.home.homeDirectory}/Public";
     };
 
-    # mimeApps = {
-    #   enable = true;
+    mimeApps = {
+      enable = true;
 
-    #   defaultApplications = {
-    #     "text/plain" = [ "org.gnome.TextEditor.desktop" ];
-    #     "image/png" = [ "org.gnome.eog.desktop" ];
-    #     "image/jpeg" = [ "org.gnome.eog.desktop" ];
-    #     "application/pdf" = [ "org.gnome.Evince.desktop" ];
-
-    #     "x-scheme-handler/http" = [ "firefox.desktop" ];
-    #     "x-scheme-handler/https" = [ "firefox.desktop" ];
-    #   };
-    # };
+      defaultApplications = {
+        "text/plain" = [ "org.gnome.TextEditor.desktop" ];
+        "image/png" = [ "org.gnome.gthumb" ];
+        "image/jpeg" = [ "org.gnome.gthumb" ];
+        "x-scheme-handler/http" = [ "chromium.desktop" ];
+        "x-scheme-handler/https" = [ "chromium.desktop" ];
+      };
+    };
 
     desktopEntries.chrome-agent = {
       name = "Brave (agent debug :9222)";
@@ -139,6 +137,7 @@
     brave
     dbeaver-bin
     ffmpeg
+    font-manager
     gcc
     ghostty
     go
@@ -154,6 +153,7 @@
     sublime3
     vlc
     wl-clipboard
+    yt-dlp
   ];
 
   programs.chromium = {
