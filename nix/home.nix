@@ -90,10 +90,19 @@
     desktopEntries.chrome-agent = {
       name = "Brave (agent debug :9222)";
       comment = "Brave with remote debugging for agent-browser";
-      exec = "brave --remote-debugging-port=9222 --window-size=900,600 https://example.com";
+      exec = "brave --remote-debugging-port=9222 --window-size=700,600 about:blank";
       icon = "applications-internet";
       terminal = false;
       categories = [ "Network" "WebBrowser" ];
+    };
+
+    desktopEntries.kiwi-tool = {
+      name = "Kiwi Tool";
+      comment = "Use the Kiwi tool";
+      exec = "${config.home.homeDirectory}/dev/kiwi-tool/result/bin/kiwi-tool";
+      icon = "applications-development";
+      terminal = false;
+      categories = [ "Utility" ];
     };
 
     desktopEntries.dotfiles-zed = {
@@ -140,6 +149,7 @@
     font-manager
     gcc
     ghostty
+    gnumake
     go
     gthumb
     hyprpicker
@@ -196,7 +206,7 @@
       set_color normal --bold
       echo -n ':'
       set_color --bold blue
-      echo -n (prompt_pwd)
+      echo -n (prompt_pwd --dir-length=0)
       set_color normal --bold
       echo -n '$ '
       set_color normal
