@@ -96,15 +96,6 @@
       categories = [ "Network" "WebBrowser" ];
     };
 
-    desktopEntries.kiwi-tool = {
-      name = "Kiwi Tool";
-      comment = "Use the Kiwi tool";
-      exec = "${config.home.homeDirectory}/dev/kiwi-tool/result/bin/kiwi-tool";
-      icon = "applications-development";
-      terminal = false;
-      categories = [ "Utility" ];
-    };
-
     desktopEntries.dotfiles-zed = {
       name = "dotfiles (Zed)";
       comment = "open dotfiles in zed";

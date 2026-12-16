@@ -20,6 +20,19 @@
         "type": "github"
       }
     },
+    "kiwi-tool": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797372983,
+        "narHash": "sha256-37vPGDs2607uamEnUwc7JZwW0vHZ/fvscvy991Eio6s=",
+        "path": "/home/user1/dev/kiwi-tool",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/user1/dev/kiwi-tool",
+        "type": "path"
+      }
+    },
     "luciole": {
       "inputs": {
         "nixpkgs": "nixpkgs"
@@ -90,6 +103,7 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
+        "kiwi-tool": "kiwi-tool",
         "luciole": "luciole",
         "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia"

@@ -44,7 +44,7 @@
   users.users."user1" = {
     isNormalUser = true;
     description = "user1";
-    extraGroups = [ "networkmanager" "wheel" "input" ];
+    extraGroups = [ "networkmanager" "wheel" ];
     shell = pkgs.fish;
   };
 

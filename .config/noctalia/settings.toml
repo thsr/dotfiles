@@ -311,10 +311,10 @@ transition = [ "fade" ]
 transition_duration = 9400
 
     [wallpaper.default]
-    path = "/home/user1/Pictures/walls/mojave_hours/2200.png"
+    path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
 
     [wallpaper.last]
-    path = "/home/user1/Pictures/walls/mojave_hours/2200.png"
+    path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
 
     [wallpaper.monitors.DP-1]
     path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
@@ -323,7 +323,7 @@ transition_duration = 9400
     path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/user1/Pictures/walls/mojave_hours/2200.png"
+    path = "/home/user1/Pictures/walls/mojave_hours/0000.png"
 
 [weather]
 enabled = false

@@ -7,6 +7,7 @@
     ../configuration.nix
     ./hardware-configuration.nix
     inputs.luciole.nixosModules.default
+    (inputs.kiwi-tool.outPath + "/nixos-module.nix")
   ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -21,6 +22,10 @@
   services.tlp.enable = false;
   services.tuned.enable = false;
 
+  programs.kiwi-tool = {
+    enable = true;
+    users = [ "user1" ];
+  };
 
   # %%% login / desktop / windows %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   services.xserver.displayManager.lightdm.enable = false;
