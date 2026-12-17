@@ -25,20 +25,8 @@
  * Scope-writes (config `defaultScopeWrites`, toggle live with /scopewrites): when on,
  * `writes` mode still confirms write/edit calls that resolve outside the project root.
  *
- * Confirmation timing (pipelined): bash and edit are re-registered so their confirmation
- * happens inside `execute`, not in the `tool_call` gate. On agent-loop's parallel path all
- * gates resolve immediately, so every execute closure starts concurrently; two shared promise
- * chains then coordinate them. The confirm chain shows prompts one at a time in message
- * order. Accepted bash calls run immediately and concurrently (matching pi's default
- * parallel batch behavior); accepted edit calls additionally queue on the exec chain, so
- * they run one at a time in message order. Accepting call N therefore starts (or queues)
- * its execution immediately AND reveals prompt N+1 while earlier calls are still running.
- * Rejected calls fail fast with "Blocked by user" without occupying the exec chain. The TUI
- * starts bash's elapsed timer on `tool_execution_start` (before confirm and queue wait), so
- * the bash wrapper records the real start when its turn on the exec chain begins and the
- * renderers overwrite the timer state with it, keeping "Took" accurate. Write (rarely
- * batched) still confirms in the `tool_call` gate, as does everything in strict
- * non-interactive mode.
+ * Confirmation runs in `tool_call` before execution, without owning any tool definitions.
+ * Pi and other extensions control tool execution order and rendering.
  *
  * Strict non-interactive (config `strictNonInteractive`, or env NOLO_STRICT=1/0): when
  * running without a UI (e.g. `pi -p` / --mode json) there is no way to confirm, so by
@@ -47,7 +35,7 @@
  * Nolo mode always blocks tool calls without a UI because approval is required.
  */
 
-import { createBashToolDefinition, createEditToolDefinition, type ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { truncateToWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
 import { resolve, sep } from "node:path";
 import { accessSync, constants, statSync } from "node:fs";
@@ -76,123 +64,6 @@ import {
   cycleYoloMode,
   toggleScopeWrites,
 } from "./src/yolo.js";
-
-// Confirmation callback provided by the extension entry point. Late-bound so the
-// tool registration helpers can be defined at module scope.
-type ConfirmFn = (toolName: string, input: any, ctx: any) => Promise<ToolDecision>;
-
-// Two shared chains pipeline batched tool calls (all execute closures run
-// concurrently on agent-loop's parallel path):
-//   confirmChain -- prompts appear one at a time, in message order
-//   execChain    -- serialized calls (edit) execute one at a time, in message order
-// Accepting call N releases its execution and prompt N+1 at once. Bash runs
-// concurrently on accept; edit queues on the exec chain. A blocked call throws
-// immediately and never occupies the exec chain.
-let confirmChain: Promise<unknown> = Promise.resolve();
-let execChain: Promise<unknown> = Promise.resolve();
-
-function pipeline<T>(
-  confirm: () => Promise<ToolDecision>,
-  run: () => Promise<T>,
-  serializeExec: boolean,
-): Promise<T> {
-  const decision = confirmChain.then(confirm, confirm);
-  confirmChain = decision.catch(() => undefined);
-  return decision.then((d) => {
-    if (d?.block) throw new Error(d.reason ?? "Blocked by user");
-    if (!serializeExec) return run();
-    const result = execChain.then(run, run);
-    execChain = result.catch(() => undefined);
-    return result;
-  });
-}
-
-// Re-register the builtin bash tool with two changes:
-//   - pipelined confirm via pipeline(); execution starts on accept and runs
-//     concurrently with other accepted calls.
-//   - accurate "Took" time: the TUI sets state.startedAt on the first render after
-//     tool_execution_start, which fires before the confirmation. We record the real
-//     start when execution begins and overwrite state.startedAt in the renderers.
-function registerPipelinedBashTool(pi: ExtensionAPI, confirm: ConfirmFn) {
-  const base = createBashToolDefinition(process.cwd());
-  const actualStartTimes = new Map<string, number>();
-
-  const fixStartedAt = (context: any) => {
-    const actualStart = actualStartTimes.get(context.toolCallId);
-    if (actualStart !== undefined && context.state) {
-      context.state.startedAt = actualStart;
-    }
-  };
-
-  pi.registerTool({
-    ...base,
-    async execute(toolCallId: string, params: any, signal: any, onUpdate: any, ctx: any) {
-      try {
-        return await pipeline(
-          () => (ctx.hasUI ? confirm("bash", params, ctx) : Promise.resolve(undefined)),
-          async () => {
-            actualStartTimes.set(toolCallId, Date.now());
-            try {
-              return await base.execute(toolCallId, params, signal, onUpdate, ctx);
-            } finally {
-              // Keep the entry briefly for the final render, then drop it.
-              setTimeout(() => actualStartTimes.delete(toolCallId), 60_000).unref?.();
-            }
-          },
-          false,
-        );
-      } catch (err) {
-        // Blocked before execution: zero out the timer instead of showing the confirm wait.
-        if (!actualStartTimes.has(toolCallId)) actualStartTimes.set(toolCallId, Date.now());
-        throw err;
-      }
-    },
-    renderCall(args: any, theme: any, context: any) {
-      fixStartedAt(context);
-      return base.renderCall!(args, theme, context);
-    },
-    renderResult(result: any, options: any, theme: any, context: any) {
-      fixStartedAt(context);
-      return base.renderResult!(result, options, theme, context);
-    },
-  } as any);
-}
-
-// Re-register the builtin edit tool with pipelined confirm + serialized execution,
-// and one rendering tweak: while the call is awaiting confirmation (diff preview
-// computed but tool not yet executed), keep the grey pending header background
-// instead of switching to the success color.
-function registerPendingAwareEditTool(pi: ExtensionAPI, confirm: ConfirmFn) {
-  const base = createEditToolDefinition(process.cwd());
-  const isCleanPreview = (component: any): boolean =>
-    component?.preview && !("error" in component.preview);
-
-  pi.registerTool({
-    ...base,
-    async execute(toolCallId: string, params: any, signal: any, onUpdate: any, ctx: any) {
-      return pipeline(
-        () => (ctx.hasUI ? confirm("edit", params, ctx) : Promise.resolve(undefined)),
-        () => base.execute(toolCallId, params, signal, onUpdate, ctx),
-        true,
-      );
-    },
-    renderCall(args: any, theme: any, context: any) {
-      const component: any = base.renderCall!(args, theme, context);
-      if (!context.state?.noloSettled && isCleanPreview(component)) {
-        component.setBgFn((text: string) => theme.bg("toolPendingBg", text));
-      }
-      return component;
-    },
-    renderResult(result: any, options: any, theme: any, context: any) {
-      if (context.state) context.state.noloSettled = true;
-      const callComponent: any = context.state?.callComponent;
-      if (callComponent && isCleanPreview(callComponent) && !context.isError) {
-        callComponent.setBgFn((text: string) => theme.bg("toolSuccessBg", text));
-      }
-      return base.renderResult!(result, options, theme, context);
-    },
-  } as any);
-}
 
 export default function (pi: ExtensionAPI) {
   // Resolve the YOLO-cycle shortcut once at load time. registerShortcut takes a
@@ -377,14 +248,5 @@ export default function (pi: ExtensionAPI) {
     return ask(`Allow ${toolName}?`, argumentsList.join("\n") || "No arguments");
   };
 
-  registerPendingAwareEditTool(pi, decide);
-  registerPipelinedBashTool(pi, decide);
-
-  pi.on("tool_call", async (event, ctx) => {
-    // With a UI, bash and edit confirm inside their execute wrappers (pipelined);
-    // the gate must not prompt for them or it would serialize prompts behind the
-    // prepare loop. Without a UI, decide() only applies strict-mode blocking.
-    if (ctx.hasUI && (event.toolName === "bash" || event.toolName === "edit")) return undefined;
-    return decide(event.toolName, event.input, ctx);
-  });
+  pi.on("tool_call", (event, ctx) => decide(event.toolName, event.input, ctx));
 }

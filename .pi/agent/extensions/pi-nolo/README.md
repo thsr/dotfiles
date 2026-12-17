@@ -43,7 +43,11 @@ NOLO_STRICT=1 pi -p "Review the code in src/"
 
 ## Pre-rendered edit diffs
 
-Since pi ~0.84, the built-in edit tool pre-renders the diff as soon as the tool arguments are complete -- before the edit is applied. Because nolo confirms edits in the `tool_call` hook (after the tool call is rendered), you see exactly what will change while the confirmation dialog is open. The bundled pre-renderer that older versions of this extension carried is no longer needed and has been removed.
+Pi's built-in edit tool previews the diff before applying the edit, so you can review it while the approval dialog is open. If another extension supplies the edit renderer, the preview depends on that renderer.
+
+## Compatibility with tool display extensions
+
+pi-nolo uses Pi's `tool_call` hook instead of registering its own `bash` or `edit` tools. Extensions such as `pi-tool-display` can supply those tools without bypassing approvals. For batched calls, Pi handles approval and execution scheduling; pi-nolo no longer starts commands while later calls are still awaiting approval.
 
 ## YOLO modes
 
