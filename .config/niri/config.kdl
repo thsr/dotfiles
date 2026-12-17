@@ -167,7 +167,7 @@ window-rule {
 window-rule {
     match app-id="firefox"
     match app-id="chromium-browser"
-    default-column-width { fixed 1600; }
+    default-column-width { fixed 1400; }
 }
 window-rule {
     match app-id="md.Obsidian"
@@ -199,6 +199,11 @@ window-rule {
     default-window-height { proportion 1.0; }
 }
 window-rule {
+    match app-id="io.github.celluloid_player.Celluloid"
+    default-column-width { fixed 1200; }
+    default-window-height { proportion 1.0; }
+}
+window-rule {
     match title="^Kiwi Tool"
     open-floating true
 }
@@ -213,14 +218,15 @@ layer-rule {
 // check niri actions with `niri msg action`
 // check noctalia actions with `noctalia msg --help`
 binds {
-    Mod+B       repeat=false { spawn "chromium"; }
-    Mod+V       repeat=false { spawn "ghostty"; }
-    Mod+Return  repeat=false { spawn "ghostty"; }
-    Mod+S       repeat=false { spawn "thunar"; }
-    Mod+D       repeat=false { spawn "luciole"; }
-    Mod+T       repeat=false { toggle-window-floating; }
-    Mod+X       repeat=false { close-window; }
-    Mod+C       repeat=false { center-column; }
+    Mod+B            repeat=false { spawn "chromium"; }
+    Mod+V            repeat=false { spawn "ghostty"; }
+    Mod+Return       repeat=false { spawn "ghostty"; }
+    Mod+Shift+Return repeat=false { spawn "ghostty"; }
+    Mod+S            repeat=false { spawn "thunar"; }
+    Mod+D            repeat=false { spawn "luciole"; }
+    Mod+T            repeat=false { toggle-window-floating; }
+    Mod+X            repeat=false { close-window; }
+    Mod+C            repeat=false { center-column; }
 
     Mod+R             repeat=false { switch-preset-column-width; }
     Mod+F             repeat=false { maximize-column; }
@@ -248,6 +254,8 @@ binds {
 
     Mod+Alt+Up      cooldown-ms=50 { move-window-up-or-to-workspace-up; }
     Mod+Alt+Down    cooldown-ms=50 { move-window-down-or-to-workspace-down; }
+    Mod+Alt+Home    cooldown-ms=50 { move-workspace-up; }
+    Mod+Alt+End     cooldown-ms=50 { move-workspace-down; }
     Mod+Alt+Prior   cooldown-ms=50 { move-workspace-to-monitor-up; }
     Mod+Alt+Next    cooldown-ms=50 { move-workspace-to-monitor-down; }
     Mod+Alt+Left    cooldown-ms=50 { move-column-left-or-to-monitor-left; }

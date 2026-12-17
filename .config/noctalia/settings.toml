@@ -26,7 +26,6 @@ order = [ "top", "bottom" ]
     radius_top_right = 0
     shadow = false
     start = [ "workspaces" ]
-    thickness = 18
     widget_spacing = 16
 
     [bar.top]
@@ -102,7 +101,7 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@eDP-1", "loc
     [lockscreen_widgets.grid]
     cell_size = 16
     major_interval = 4
-    visible = true
+    visible = false
 
     [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
     box_height = 196.0
@@ -377,10 +376,10 @@ network_speed_unit = "kb"
 glyph = "brand-apple-filled"
 
 [widget.taskbar]
+active_indicator_color = "surface"
 capsule = true
-capsule_fill = "surface"
+capsule_fill = "secondary_container"
 capsule_opacity = 0.5
-inactive_opacity = 0.40000000000000002
 item_spacing = 5
 only_active_workspace = true
 show_window_title = true

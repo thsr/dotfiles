@@ -7,11 +7,13 @@
         ```
     - GOOD: Instead, run:
         ```
-        ###########################
-        #### accessing the app/ dir
+        # o------------------------
+        # | accessing the app/ dir
+        # o------------------------
         cd ./app/
-        #################################################
-        #### creating the directory that will hold blabla
+        # o------------------------
+        # | creating the directory that will hold blabla
+        # o------------------------
         mkdir hello
         ```
 
@@ -40,8 +42,8 @@ Expressivity:
 
 Comments:
 - One liner comments serve to separate groups or blocks of logic that works towards a shared single key result, yielding one key result or performing one logical function. For example in an HTTP handler `func routeUsers()` we would delimit "Populate user_array from postgresdb" then "Parse users into html_template.jinja and serve it through the server_response". `user_array`, `html_template.jinja`, etc are identified as they are the key raw materials for the final purpose of the func. Since we used expressive namings, we can quote them directly in the comment without losing any meaning.
-- Width of these section comments can vary if needed: a block titled "Calculate partition_pivot" can coexist above a block titled "Recursively partition the array until bla bla bla"
-- Length of the sections can vary if needed: two delimited lines can coexist above a fifty line section if they yield raw materials or effects that are at the same level of importance to the surrounding context.
+- Sentence length of these comments can vary if needed: a block titled "Calculate partition_pivot" can coexist above a block titled "Recursively partition the array until bla bla bla"
+- Length of the sections contents can vary if needed: two delimited lines can coexist above a fifty line section if they yield raw materials or effects that are at the same level of importance to the surrounding context.
 - If code and purpose changes, regroup code rather than retaining old comment boundaries. Do not narrate every statement or repeat the implementation in prose.
 - The directory and file hierarchy is a higher fractal level of the same commentary principle: top the file with a header comment describing what the file achieves in the context of other files of the total program
 - Emphasis: one liner means 1, not 2-3-4-liner!

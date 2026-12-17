@@ -79,11 +79,34 @@
       enable = true;
 
       defaultApplications = {
-        "text/plain" = [ "org.gnome.TextEditor.desktop" ];
-        "image/png" = [ "org.gnome.gthumb" ];
-        "image/jpeg" = [ "org.gnome.gthumb" ];
-        "x-scheme-handler/http" = [ "chromium.desktop" ];
-        "x-scheme-handler/https" = [ "chromium.desktop" ];
+        "text/plain" = [ "sublime_text.desktop" ];
+        "application/x-zerosize" = [ "sublime_text.desktop" ];
+        "text/markdown" = [ "sublime_text.desktop" ];
+        "text/x-patch" = [ "sublime_text.desktop" ];
+        "application/json" = [ "sublime_text.desktop" ];
+        "application/toml" = [ "sublime_text.desktop" ];
+        "application/xml" = [ "sublime_text.desktop" ];
+        "application/yaml" = [ "sublime_text.desktop" ];
+        "text/css" = [ "sublime_text.desktop" ];
+        "text/javascript" = [ "sublime_text.desktop" ];
+        "application/typescript" = [ "sublime_text.desktop" ];
+        "text/x-nix" = [ "sublime_text.desktop" ];
+        "text/x-shellscript" = [ "sublime_text.desktop" ];
+        "text/x-python" = [ "sublime_text.desktop" ];
+        "text/x-python3" = [ "sublime_text.desktop" ];
+        "text/x-go" = [ "sublime_text.desktop" ];
+        "text/rust" = [ "sublime_text.desktop" ];
+        "text/x-csrc" = [ "sublime_text.desktop" ];
+        "text/x-chdr" = [ "sublime_text.desktop" ];
+        "text/x-c++src" = [ "sublime_text.desktop" ];
+        "text/x-c++hdr" = [ "sublime_text.desktop" ];
+        "application/sql" = [ "sublime_text.desktop" ];
+        "image/png" = [ "org.gnome.gthumb.desktop" ];
+        "image/jpeg" = [ "org.gnome.gthumb.desktop" ];
+        "text/html" = [ "chromium-browser.desktop" ];
+        "application/xhtml+xml" = [ "chromium-browser.desktop" ];
+        "x-scheme-handler/http" = [ "chromium-browser.desktop" ];
+        "x-scheme-handler/https" = [ "chromium-browser.desktop" ];
       };
     };
 
@@ -135,6 +158,7 @@
   home.packages = with pkgs; [
     agent-browser  # comes with some vars in home.sessionVariables above
     brave
+    celluloid
     dbeaver-bin
     ffmpeg
     font-manager
@@ -152,7 +176,6 @@
     qalculate-qt
     spotify
     sublime3
-    vlc
     wl-clipboard
     yt-dlp
   ];

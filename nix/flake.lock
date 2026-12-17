@@ -23,8 +23,8 @@
     "kiwi-tool": {
       "flake": false,
       "locked": {
-        "lastModified": 1797372983,
-        "narHash": "sha256-37vPGDs2607uamEnUwc7JZwW0vHZ/fvscvy991Eio6s=",
+        "lastModified": 1797381384,
+        "narHash": "sha256-Qt6skO+Y5JxQVIzMYiutgbi8UYRcPhRS/Fgx7EM3/gQ=",
         "path": "/home/user1/dev/kiwi-tool",
         "type": "path"
       },
